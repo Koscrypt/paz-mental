@@ -237,12 +237,12 @@ public class MainActivity extends Activity {
         arriba.addView(ir);
         h.addView(arriba);
 
-        TextView et = texto("Silenciadas hoy", 14, t.sobreHeroeSuave, 0);
+        TextView et = texto("Rechazadas hoy", 14, t.sobreHeroeSuave, 0);
         et.setPadding(0, dp(18), 0, dp(4));
         h.addView(et);
         h.addView(cifra(String.valueOf(s.hoyBloqueadas), s.hoyBloqueadas == 1 ? "llamada" : "llamadas",
                 54, t.sobreHeroe, t.sobreHeroeSuave));
-        TextView sem = texto("Esta semana: " + s.bloqueadas + " silenciadas · " + s.sonaron
+        TextView sem = texto("Esta semana: " + s.bloqueadas + " rechazadas · " + s.sonaron
                 + (s.sonaron == 1 ? " sonó" : " sonaron"), 14, t.sobreHeroeSuave, 0);
         sem.setPadding(0, dp(8), 0, 0);
         h.addView(sem);
@@ -286,7 +286,7 @@ public class MainActivity extends Activity {
         }
         u.addView(tu);
         if (eventos.isEmpty()) {
-            u.addView(vacio("Sin llamadas filtradas todavía. Cuando Paz Mental silencie una, aparece aquí."));
+            u.addView(vacio("Sin llamadas filtradas todavía. Cuando Paz Mental rechace una, aparece aquí."));
         } else {
             for (int i = 0; i < Math.min(4, eventos.size()); i++) u.addView(filaEvento(eventos.get(i), ahora));
         }
@@ -296,12 +296,12 @@ public class MainActivity extends Activity {
         LinearLayout r = tarjeta();
         r.addView(titulo("Cómo decide"));
         r.addView(regla(t.acento, "Tus contactos suenan siempre."));
-        r.addView(regla(t.primario, "Un desconocido de un país permitido se silencia la primera vez."));
+        r.addView(regla(t.primario, "Un desconocido de un país permitido se rechaza la primera vez."));
         r.addView(regla(t.ambar, "Si vuelve a llamar en menos de 5 minutos, suena."));
-        r.addView(regla(t.primarioSuave, "Los países que no permitiste se silencian siempre."));
+        r.addView(regla(t.primarioSuave, "Los países que no permitiste se rechazan siempre."));
         r.addView(regla(t.rojo, "Los números ocultos se rechazan."));
         r.addView(regla(t.azul, "Tus números de confianza suenan siempre; los bloqueados, nunca. "
-                + "Toca una llamada del historial para elegir."));
+                + "Toca «Permitir» en una llamada rechazada, o la llamada para más opciones."));
         if (almacen.descansoActivo()) {
             r.addView(regla(t.violeta, "De " + Textos.hora(almacen.descansoInicio()) + " a "
                     + Textos.hora(almacen.descansoFin()) + " ningún desconocido suena, aunque insista."));
@@ -473,7 +473,7 @@ public class MainActivity extends Activity {
         float porDia = (float) s.total / rango;
         contenido.addView(parIndicadores(
                 indicador("Filtradas", String.valueOf(s.total), "llamadas", cambio(s)),
-                indicador("Silenciadas", String.valueOf(s.bloqueadas - s.ocultas), "no timbraron", null)));
+                indicador("Rechazadas", String.valueOf(s.bloqueadas - s.ocultas), "sin contar ocultos", null)));
         contenido.addView(parIndicadores(
                 indicador("Sonaron", String.valueOf(s.sonaron), "timbraron", null),
                 indicador("Promedio", String.format(ES, porDia < 10 ? "%.1f" : "%.0f", porDia), "por día", null)));
@@ -673,8 +673,8 @@ public class MainActivity extends Activity {
         // Países
         LinearLayout pa = tarjeta();
         pa.addView(titulo("Países permitidos"));
-        TextView ayuda = texto("Un desconocido de un país marcado se silencia la primera vez y suena si insiste. "
-                + "Los demás países se silencian siempre.", 14, t.textoSuave, 0);
+        TextView ayuda = texto("Un desconocido de un país marcado se rechaza la primera vez y suena si insiste. "
+                + "Los demás países se rechazan siempre.", 14, t.textoSuave, 0);
         ayuda.setPadding(0, dp(6), 0, dp(4));
         pa.addView(ayuda);
         Set<String> permitidos = almacen.paises();
@@ -787,7 +787,7 @@ public class MainActivity extends Activity {
     private void tarjetaNumeros() {
         LinearLayout n = tarjeta();
         n.addView(titulo("Números guardados"));
-        TextView ex = texto("Los de confianza suenan siempre; los bloqueados se silencian siempre. "
+        TextView ex = texto("Los de confianza suenan siempre; los bloqueados se rechazan siempre. "
                 + "También puedes tocar una llamada del historial.", 14, t.textoSuave, 0);
         ex.setPadding(0, dp(6), 0, 0);
         n.addView(ex);
@@ -908,8 +908,8 @@ public class MainActivity extends Activity {
             hacer.add(() -> { almacen.ponerEnLista(num, true); aviso(Textos.numero(num) + " ahora suena siempre"); });
         }
         if (!enBloqueados) {
-            ops.add("Silenciar siempre");
-            hacer.add(() -> { almacen.ponerEnLista(num, false); aviso(Textos.numero(num) + " queda silenciado"); });
+            ops.add("Bloquear siempre");
+            hacer.add(() -> { almacen.ponerEnLista(num, false); aviso(Textos.numero(num) + " queda bloqueado"); });
         }
         if (enConfianza || enBloqueados) {
             ops.add(enConfianza ? "Quitar de confianza" : "Quitar de bloqueados");
@@ -954,7 +954,7 @@ public class MainActivity extends Activity {
                 boolean confiable = v == d.getButton(AlertDialog.BUTTON_POSITIVE);
                 almacen.ponerEnLista(n, confiable);
                 d.dismiss();
-                aviso(Textos.numero(n) + (confiable ? " ahora suena siempre" : " queda silenciado"));
+                aviso(Textos.numero(n) + (confiable ? " ahora suena siempre" : " queda bloqueado"));
                 pintar();
             };
             d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(guardar);
@@ -1139,6 +1139,11 @@ public class MainActivity extends Activity {
         col.addView(texto(cuando + lista, 12, t.textoSuave, 0));
         f.addView(col, pesado());
         f.addView(chip(Textos.corta(e.decision), t.color(e.decision)));
+        if (Permitir.seVe(e, confianza, bloqueados)) {
+            // Un toque deja el número en confianza. El botón consume su toque: el resto de la fila
+            // sigue abriendo las acciones.
+            f.addView(botonPermitir(e.numero));
+        }
         f.setContentDescription(Textos.numero(e.numero) + ", " + Textos.etiqueta(e.decision) + ", " + cuando + lista);
         if (!e.numero.isEmpty()) {
             // Fila tocable: acciones para ese número. El margen negativo deja el toque a todo lo ancho.
@@ -1152,6 +1157,27 @@ public class MainActivity extends Activity {
             f.setOnClickListener(v -> acciones(e.numero));
         }
         return f;
+    }
+
+    /** Botón «Permitir» de una fila del historial: al menos 48 dp de alto tocable. */
+    private TextView botonPermitir(String num) {
+        TextView b = texto(Permitir.ROTULO, 13, t.primario, 1);
+        b.setGravity(Gravity.CENTER);
+        b.setMinHeight(dp(48));
+        b.setMinimumHeight(dp(48));
+        b.setPadding(dp(14), 0, dp(14), 0);
+        b.setBackground(conToque(redondeado(Tema.alfa(t.primario, t.oscuro ? 0.18f : 0.13f), 99), 99));
+        b.setContentDescription(Permitir.descripcion(num));
+        b.setOnClickListener(v -> {
+            almacen.ponerEnLista(num, true);
+            aviso(Permitir.aviso(num));
+            pintar();
+        });
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.leftMargin = dp(8);
+        b.setLayoutParams(lp);
+        return b;
     }
 
     private View filaLeyenda(int color, String nombre, int n, int pct) {

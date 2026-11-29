@@ -31,7 +31,7 @@ public final class Estadisticas {
     public final int total;
     public final int sonaron;
     public final int ocultas;
-    /** Silenciadas o rechazadas: las que no timbraron. */
+    /** Rechazadas: las que no timbraron. */
     public final int bloqueadas;
     /** Total del periodo anterior de igual duración. */
     public final int totalAnterior;

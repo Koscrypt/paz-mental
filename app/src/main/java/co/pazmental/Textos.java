@@ -19,12 +19,12 @@ public final class Textos {
     public static String etiqueta(Decision d) {
         switch (d) {
             case RECHAZAR_OCULTO: return "Rechazada · número oculto";
-            case SILENCIAR_PAIS: return "Silenciada · país no permitido";
-            case SILENCIAR_PRIMERA: return "Silenciada · primera vez";
+            case SILENCIAR_PAIS: return "Rechazada · país no permitido";
+            case SILENCIAR_PRIMERA: return "Rechazada · primera vez";
             case SONAR_DOMICILIO: return "Sonó · modo domicilio";
             case SONAR_CONFIANZA: return "Sonó · número de confianza";
-            case SILENCIAR_BLOQUEADO: return "Silenciada · número bloqueado";
-            case SILENCIAR_DESCANSO: return "Silenciada · horario de descanso";
+            case SILENCIAR_BLOQUEADO: return "Rechazada · número bloqueado";
+            case SILENCIAR_DESCANSO: return "Rechazada · horario de descanso";
             default: return "Sonó · insistió";
         }
     }

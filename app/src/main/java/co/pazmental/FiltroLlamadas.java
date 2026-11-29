@@ -28,13 +28,13 @@ public class FiltroLlamadas extends CallScreeningService {
                 a.domicilioPais(), a.domicilioFin(), a.confianza(), a.bloqueados(), a.enDescanso(ahora));
         a.guardarIntentos(intentos, ahora);
 
+        // Todo lo que no timbra se rechaza: no llega a timbrar y no interrumpe la música.
+        // Un resultado nuevo nunca suena por omisión (ver Respuesta.para).
+        Respuesta p = Respuesta.para(dec);
         CallResponse.Builder r = new CallResponse.Builder();
-        if (dec == Reglas.Decision.RECHAZAR_OCULTO) {
-            r.setDisallowCall(true).setRejectCall(true)
-                    .setSkipCallLog(false).setSkipNotification(true);
-        } else if (!Reglas.suena(dec)) {
-            // Todo lo que no timbra se silencia: un resultado nuevo nunca suena por omisión.
-            r.setSilenceCall(true);
+        if (!p.permitida()) {
+            r.setDisallowCall(p.noPermitir).setRejectCall(p.rechazar)
+                    .setSkipCallLog(p.omitirRegistro).setSkipNotification(p.omitirAviso);
         }
         respondToCall(d, r.build());
         a.anotar(new Evento(ahora, oculto ? "" : Reglas.normalizar(numero), dec));

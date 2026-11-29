@@ -1,6 +1,6 @@
 # Paz Mental
 
-**Filtro de llamadas para Android que silencia a desconocidos, sin enviar un solo dato fuera de tu teléfono.**
+**Filtro de llamadas para Android que rechaza a desconocidos, sin enviar un solo dato fuera de tu teléfono.**
 
 Un proyecto de [Koscrypt](https://github.com/Koscrypt) · Licencia MIT · Android 11+
 
@@ -10,15 +10,19 @@ Un proyecto de [Koscrypt](https://github.com/Koscrypt) · Licencia MIT · Androi
 |---|---|
 | De un contacto | Suena siempre. Android ni siquiera se la muestra a la app. |
 | Número oculto o privado | Se rechaza. |
-| De un país que no permitiste | Se silencia: no timbra y queda como llamada perdida. |
-| Desconocido de un país permitido, primera vez | Se silencia. |
+| De un país que no permitiste | Se rechaza: no timbra, no interrumpe la música y queda en el historial de la app. |
+| Desconocido de un país permitido, primera vez | Se rechaza. |
 | El mismo número vuelve a llamar en menos de 5 minutos | **Suena**: si alguien insiste, quizás es urgente. |
 | Desconocido del país del **modo domicilio**, mientras esté abierto | **Suena** a la primera. |
 | Número que marcaste **de confianza** | **Suena** siempre, también en el horario de descanso. |
-| Número que **bloqueaste** | Se silencia siempre, aunque insista o esté abierto el modo domicilio. |
-| Desconocido dentro de tu **horario de descanso** | Se silencia aunque insista (salvo modo domicilio). |
+| Número que **bloqueaste** | Se rechaza siempre, aunque insista o esté abierto el modo domicilio. |
+| Desconocido dentro de tu **horario de descanso** | Se rechaza aunque insista (salvo modo domicilio). |
 
 Los países permitidos se eligen en la app. Por defecto solo está Colombia.
+
+Desde la versión 1.5, toda llamada que no suena se **rechaza** en vez de quedar timbrando sin sonido, para que
+no corte la música ni el audio que estés oyendo. Android no muestra aviso de esas llamadas; quedan en el
+historial de Paz Mental y en el registro de llamadas del teléfono.
 
 ### Modo domicilio
 
@@ -29,14 +33,17 @@ cierra antes. Los números ocultos se siguen rechazando.
 
 ## Pantallas
 
-- **Inicio:** estado del filtro, llamadas silenciadas hoy y en la semana, modo domicilio con su cuenta
+- **Inicio:** estado del filtro, llamadas rechazadas hoy y en la semana, modo domicilio con su cuenta
   regresiva y las últimas llamadas.
 - **Estadísticas** de los últimos 7, 30 o 90 días: qué pasó con cada llamada, llamadas por día (o por
   semana), a qué hora llaman (mapa de calor), de qué países, los números que más insisten y el historial.
   **Exportar CSV** guarda el periodo en el archivo que elijas, sin pedir permisos de almacenamiento.
 - **Ajustes:** tema **Sistema**, **Blanco** o **Negro** (negro puro para pantallas OLED), horario de
   descanso, países permitidos, números de confianza y bloqueados, y borrado del historial.
-- **Historial:** toca una llamada para dejar ese número sonando siempre, silenciarlo siempre o copiarlo.
+- **Historial:** cada llamada rechazada de un número que todavía no guardaste trae el botón **Permitir**: un
+  toque deja ese número en confianza y desde ahí suena siempre. Por si fue un falso positivo, no hace falta
+  salir de la app ni darle permisos sobre tus contactos. Tocar el resto de la fila abre las demás opciones:
+  dejarlo sonar siempre, bloquearlo siempre, quitarlo de la lista o copiarlo.
 - **Ajustes rápidos:** el botón **Modo domicilio** lo abre y lo cierra desde la cortina de
   notificaciones, con el último país y la última duración que usaste.
 
@@ -60,6 +67,8 @@ con el rol `ROLE_CALL_SCREENING`.
 - Un celular colombiano que el operador entrega con un +1 delante (`+1 57 3XX…`, 12 dígitos tras el +1)
   se lee como colombiano.
 - Si tu app de Teléfono tiene su propio filtro de spam, ambos actúan.
+- Quien llama nota el rechazo: según el operador, oye el buzón de voz o la llamada se corta. La app de
+  Teléfono puede anotarla en su registro como bloqueada o rechazada, según el fabricante.
 
 ## Instalar
 

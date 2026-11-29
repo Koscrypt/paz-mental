@@ -112,7 +112,7 @@ final class Almacen {
         return new HashSet<>(sp.getStringSet(K_CONFIANZA, Collections.<String>emptySet()));
     }
 
-    /** Números normalizados que siempre se silencian. */
+    /** Números normalizados que siempre se rechazan. */
     Set<String> bloqueados() {
         return new HashSet<>(sp.getStringSet(K_BLOQUEADOS, Collections.<String>emptySet()));
     }
